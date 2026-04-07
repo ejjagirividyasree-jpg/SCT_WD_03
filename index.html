@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Game | Multiple Choice | Multi-Select | Fill in Blanks</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <div class="quiz-container">
+        <!-- Start Screen -->
+        <div id="startScreen" class="screen active">
+            <div class="quiz-header">
+                <i class="fas fa-brain"></i>
+                <h1>Quiz Game</h1>
+                <p>Test your knowledge with 4 different question types!</p>
+            </div>
+            <div class="quiz-info">
+                <div class="info-card">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Single Select</span>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-check-double"></i>
+                    <span>Multi-Select</span>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-font"></i>
+                    <span>Fill in Blanks</span>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-balance-scale"></i>
+                    <span>True/False</span>
+                </div>
+            </div>
+            <div class="quiz-rules">
+                <h3><i class="fas fa-list-ul"></i> Quiz Rules</h3>
+                <ul>
+                    <li><i class="fas fa-question-circle"></i> 12 Questions total</li>
+                    <li><i class="fas fa-check-circle"></i> +10 points for each correct answer</li>
+                    <li><i class="fas fa-check-double"></i> Multi-Select: Select ALL correct options</li>
+                    <li><i class="fas fa-edit"></i> Fill in blanks: Type your answer</li>
+                </ul>
+            </div>
+            <button id="startBtn" class="btn-start-game">
+                <i class="fas fa-play"></i> Start Quiz
+            </button>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quizScreen" class="screen">
+            <div class="quiz-progress">
+                <div class="progress-bar">
+                    <div id="progressFill" class="progress-fill"></div>
+                </div>
+                <div class="question-counter">
+                    <i class="fas fa-list-ol"></i>
+                    <span id="currentQuestion">1</span> / <span id="totalQuestions">12</span>
+                </div>
+            </div>
+
+            <div class="score-display">
+                <i class="fas fa-trophy"></i>
+                <span>Score: <span id="currentScore">0</span></span>
+            </div>
+
+            <div id="questionTypeBadge" class="question-type-badge"></div>
+
+            <div id="questionContainer" class="question-container">
+                <!-- Question will be injected here -->
+            </div>
+
+            <div class="quiz-controls">
+                <button id="prevBtn" class="btn-nav" disabled>
+                    <i class="fas fa-arrow-left"></i> Previous
+                </button>
+                <button id="nextBtn" class="btn-nav">
+                    Next <i class="fas fa-arrow-right"></i>
+                </button>
+                <button id="submitBtn" class="btn-submit" style="display: none;">
+                    Submit Quiz <i class="fas fa-check-circle"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="resultScreen" class="screen">
+            <div class="result-header">
+                <i class="fas fa-chart-line"></i>
+                <h2>Quiz Completed!</h2>
+            </div>
+            <div class="result-card">
+                <div class="final-score">
+                    <span class="score-label">Your Score</span>
+                    <span id="finalScore" class="score-value">0</span>
+                    <span class="score-label">/ <span id="totalScore">120</span></span>
+                </div>
+                <div class="score-message" id="scoreMessage"></div>
+                <div class="result-stats">
+                    <div class="stat">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Correct: <strong id="correctCount">0</strong></span>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-times-circle"></i>
+                        <span>Incorrect: <strong id="incorrectCount">0</strong></span>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-percent"></i>
+                        <span>Percentage: <strong id="percentage">0</strong>%</span>
+                    </div>
+                </div>
+            </div>
+            <div class="result-actions">
+                <button id="restartBtn" class="btn-restart">
+                    <i class="fas fa-redo-alt"></i> Play Again
+                </button>
+                <button id="reviewBtn" class="btn-review">
+                    <i class="fas fa-eye"></i> Review Answers
+                </button>
+            </div>
+            <div id="reviewContainer" class="review-container" style="display: none;"></div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
